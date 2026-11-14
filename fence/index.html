@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>QUERRA Fence · Technical Review &amp; Roadmap 2026–2027</title>
+  <meta name="description" content="QUERRA Fence: electric-fence inspection drone R&amp;D. Where the simulation stands today, what still has to be proven, and the target roadmap to a commercial MVP.">
+  <meta name="theme-color" content="#0C1813">
+  <meta property="og:title" content="QUERRA Fence · Technical Review &amp; Roadmap 2026–2027">
+  <meta property="og:image" content="media/result-overview.jpg">
+  <link rel="icon" href="../assets/img/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fence.css">
+  <script>
+    (function () {
+      var d = document.documentElement, l = 'en';
+      try { var q = new URLSearchParams(location.search).get('lang'); l = q || localStorage.getItem('querra-lang') || 'en'; } catch (e) {}
+      d.lang = (l === 'ro') ? 'ro' : 'en';
+      d.classList.add('js');
+    })();
+  </script>
+  <script src="fence.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main"><span data-l="en">Skip to content</span><span data-l="ro">Sari la conținut</span></a>
+
+<header class="hdr">
+  <a class="brand" href="../" aria-label="QUERRA home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="11" y="11" width="10" height="10" rx="2" fill="#C98A1C"/></svg>
+    <span>QUERRA</span><small>FENCE</small>
+  </a>
+  <nav aria-label="Sections">
+    <ul id="fnav">
+      <li><a href="#today"><span data-l="en">Today</span><span data-l="ro">Azi</span></a></li>
+      <li><a href="#reality"><span data-l="en">Real vs. to prove</span><span data-l="ro">Real vs. de demonstrat</span></a></li>
+      <li><a href="#architecture"><span data-l="en">Architecture</span><span data-l="ro">Arhitectură</span></a></li>
+      <li><a href="#roadmap">Roadmap</a></li>
+      <li><a href="#backlog">Backlog</a></li>
+      <li><a href="#risks"><span data-l="en">Risks</span><span data-l="ro">Riscuri</span></a></li>
+      <li><a href="#ip">IP</a></li>
+      <li><a href="#next">v0.2</a></li>
+    </ul>
+  </nav>
+  <div class="tools">
+    <a class="back" href="../#fenceguard">← <span class="long" data-l="en">Main site</span><span class="long" data-l="ro">Site principal</span></a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-set-lang="ro" aria-pressed="false">RO</button>
+    </div>
+  </div>
+</header>
+<div class="progress" aria-hidden="true"></div>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top" aria-labelledby="h1">
+  <div class="hero-in">
+    <div class="rv">
+      <p class="badge"><span class="dot"></span><span data-l="en">Simulation stage · TRL 3→4 in progress</span><span data-l="ro">Etapa de simulare · TRL 3→4 în lucru</span></p>
+      <h1 id="h1">QUERRA Fence <em><span data-l="en">Technical Review &amp; Roadmap 2026–2027</span><span data-l="ro">Technical Review &amp; Roadmap 2026–2027</span></em></h1>
+      <p class="sub">
+        <span data-l="en">A relevant simulation base for a Physical AI product already exists. The next step is not ten more features: it is proving the system can find real faults, in real images, without knowing in advance where the faults are.</span>
+        <span data-l="ro">Ai deja o bază de simulare relevantă pentru un produs Physical AI, dar următorul pas nu ar trebui să fie adăugarea a încă zece funcționalități. Ar trebui să demonstrezi că sistemul poate identifica defecte reale, folosind imagini reale, fără să cunoască în avans poziția defectelor.</span>
+      </p>
+      <p class="meta"><span data-l="en">Repository reviewed: CosminBMemetea/querra-fence · 14 November 2026</span><span data-l="ro">Repository analizat: CosminBMemetea/querra-fence · 14 noiembrie 2026</span></p>
+      <div class="cta-row">
+        <a class="cta p" href="#roadmap"><span data-l="en">See the roadmap</span><span data-l="ro">Vezi roadmap-ul</span> <span aria-hidden="true">↓</span></a>
+        <a class="cta g" href="#reality"><span data-l="en">What is real today</span><span data-l="ro">Ce e real azi</span></a>
+      </div>
+    </div>
+
+    <figure class="rv" style="--d:.15s; margin:0">
+      <div class="patrol">
+        <div class="patrol-hud"><span><b>●</b> <span data-l="en">Patrol · illustration</span><span data-l="ro">Patrulare · ilustrație</span></span><span>ALT 12 m · 5 m/s</span></div>
+        <svg id="patrol" viewBox="0 0 640 420" role="img" aria-labelledby="patrol-t">
+          <title id="patrol-t">Animated illustration: a drone flies a loop just outside an electric fence, passes a blinking simulated fault and flags it.</title>
+          <defs>
+            <radialGradient id="pg" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#21402F"/><stop offset="1" stop-color="#0E1C15"/></radialGradient>
+            <radialGradient id="cone" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F0B14A" stop-opacity=".38"/><stop offset="1" stop-color="#F0B14A" stop-opacity="0"/></radialGradient>
+            <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <pattern id="grass" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 22 L22 0" stroke="#2C4E3B" stroke-width=".6" opacity=".5"/></pattern>
+          </defs>
+          <rect width="640" height="420" fill="#0B1611"/>
+          <path id="pasture" d="M90 110 L300 72 L520 118 L562 282 L420 352 L182 342 L70 250 Z" fill="url(#pg)"/>
+          <path d="M90 110 L300 72 L520 118 L562 282 L420 352 L182 342 L70 250 Z" fill="url(#grass)"/>
+          <!-- trees -->
+          <g fill="#1F3A2B" stroke="#2F5A43" stroke-width="1">
+            <circle cx="36" cy="80" r="16"/><circle cx="58" cy="62" r="11"/><circle cx="604" cy="196" r="15"/><circle cx="596" cy="352" r="12"/><circle cx="316" cy="396" r="13"/>
+          </g>
+          <!-- barn + energizer -->
+          <rect x="250" y="190" width="54" height="36" rx="3" fill="#2A2E2B" stroke="#4A524C"/>
+          <rect x="84" y="96" width="12" height="12" rx="2" fill="#F0B14A" opacity=".85"/>
+          <!-- route (outside fence) -->
+          <path id="route" class="route-dash" d="M78 92 L300 52 L538 102 L584 290 L426 372 L176 362 L50 256 Z" fill="none" stroke="#F0B14A" stroke-opacity=".55" stroke-width="1.6"/>
+          <!-- fence -->
+          <path id="fence" d="M90 110 L300 72 L520 118 L562 282 L420 352 L182 342 L70 250 Z" fill="none" stroke="#C9D8CC" stroke-opacity=".55" stroke-width="1.4"/>
+          <g id="posts" fill="#E9E1CF"></g>
+          <!-- herd (inside) -->
+          <g fill="#D8CFBE" opacity=".85">
+            <ellipse cx="200" cy="200" rx="6" ry="3.5"/><ellipse cx="226" cy="262" rx="6" ry="3.5"/><ellipse cx="350" cy="250" rx="6" ry="3.5"/><ellipse cx="410" cy="180" rx="6" ry="3.5"/><ellipse cx="380" cy="300" rx="6" ry="3.5"/><ellipse cx="160" cy="290" rx="6" ry="3.5"/>
+          </g>
+          <!-- escaped animal + fault -->
+          <ellipse cx="584" cy="214" rx="6" ry="3.5" fill="#E9846B"/>
+          <g id="fault" transform="translate(541 200)">
+            <circle class="fault-ring" r="9" fill="none" stroke="#E9846B" stroke-width="2"/>
+            <circle class="fault-core" r="5" fill="#E9846B" filter="url(#glow)"/>
+          </g>
+          <!-- drone -->
+          <g id="drone" transform="translate(78 92)">
+            <circle r="34" fill="url(#cone)"/>
+            <g filter="url(#glow)">
+              <rect x="-11" y="-1.2" width="22" height="2.4" rx="1.2" fill="#FBF7EE" transform="rotate(45)"/>
+              <rect x="-11" y="-1.2" width="22" height="2.4" rx="1.2" fill="#FBF7EE" transform="rotate(-45)"/>
+              <circle r="4" fill="#F0B14A"/>
+              <g fill="none" stroke="#FBF7EE" stroke-opacity=".8" stroke-width="1.2">
+                <circle class="rotor" cx="-8" cy="-8" r="4.5" stroke-dasharray="9 5"/><circle class="rotor" cx="8" cy="-8" r="4.5" stroke-dasharray="9 5"/>
+                <circle class="rotor" cx="-8" cy="8" r="4.5" stroke-dasharray="9 5"/><circle class="rotor" cx="8" cy="8" r="4.5" stroke-dasharray="9 5"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+        <div class="patrol-log">
+          <span id="dist">0 / 414 m</span>
+          <span class="ev" id="ev"><span data-l="en">⚠ Simulated fault · position from Gazebo</span><span data-l="ro">⚠ Defect simulat · poziție din Gazebo</span></span>
+        </div>
+      </div>
+      <figcaption class="hero-cap"><span data-l="en">Stylised illustration of the documented demo: route 2.5 m outside the fence, 12 m altitude, 5 m/s. Not field footage.</span><span data-l="ro">Ilustrație stilizată a demo-ului documentat: traseu la 2,5 m în afara gardului, 12 m altitudine, 5 m/s. Nu sunt imagini din teren.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 1 · TODAY ================= -->
+<section class="sec alt grid-bg" id="today" aria-labelledby="today-t">
+  <div class="wrap">
+    <p class="kicker rv"><span class="num">1</span><span data-l="en">What exists today</span><span data-l="ro">Ce ai construit până acum</span></p>
+    <h2 id="today-t" class="rv">Gardian X500 <em>— PX4 + Gazebo Harmonic</em></h2>
+    <p class="lede rv"><span data-l="en">Documented SITL (software-in-the-loop) simulation, end to end.</span><span data-l="ro">SITL documentat.</span></p>
+
+    <div class="stats" id="stats">
+      <div class="stat rv"><div class="v"><span data-count="414">414</span><small>m</small></div><div class="k"><span data-l="en">Fence route</span><span data-l="ro">Traseu gard</span></div></div>
+      <div class="stat rv" style="--d:.06s"><div class="v"><span data-count="56">56</span></div><div class="k">Waypoints</div></div>
+      <div class="stat rv" style="--d:.12s"><div class="v"><span data-count="12">12</span><small>m</small></div><div class="k"><span data-l="en">Altitude</span><span data-l="ro">Altitudine</span></div></div>
+      <div class="stat rv" style="--d:.18s"><div class="v"><span data-count="5">5</span><small>m/s</small></div><div class="k"><span data-l="en">Speed</span><span data-l="ro">Viteză</span></div></div>
+      <div class="stat rv" style="--d:.24s"><div class="v"><span data-count="3">3</span>/3</div><div class="k"><span data-l="en">Simulated faults</span><span data-l="ro">Defecte simulate</span></div></div>
+      <div class="stat rv" style="--d:.3s"><div class="v"><span data-count="3">3</span>/3</div><div class="k"><span data-l="en">Animals out</span><span data-l="ro">Animale ieșite</span></div></div>
+    </div>
+    <p class="caveat rv"><span data-l="en">These are the results reported in the README for the demo scenario, not field performance measurements.</span><span data-l="ro">Rezultatele sunt cele raportate în README pentru scenariul de demonstrație, nu măsurători de performanță în teren.</span></p>
+
+    <ul class="built">
+      <li class="rv"><strong><span data-l="en">Scenario generation</span><span data-l="ro">Generare de scenarii</span></strong><span data-l="en">Fence, posts, trees, animals and configurable faults.</span><span data-l="ro">Gard, stâlpi, arbori, animale și defecte configurabile.</span></li>
+      <li class="rv" style="--d:.06s"><strong><span data-l="en">Flight autonomy</span><span data-l="ro">Autonomie de zbor</span></strong><span data-l="en">PX4 mission over MAVLink, route outside the fence, take-off and landing.</span><span data-l="ro">Misiune PX4 prin MAVLink, traseu exterior gardului, decolare și aterizare.</span></li>
+      <li class="rv" style="--d:.12s"><strong><span data-l="en">Simulated sensors</span><span data-l="ro">Senzori simulați</span></strong><span data-l="en">Inspection camera and a voltage-variation model.</span><span data-l="ro">Cameră de inspecție și model de variație a tensiunii.</span></li>
+      <li class="rv"><strong><span data-l="en">Reporting</span><span data-l="ro">Raportare</span></strong><span data-l="en">JSON and HTML, map, GPS positions and the voltage profile.</span><span data-l="ro">JSON și HTML, hartă, poziții GPS și profilul tensiunii.</span></li>
+      <li class="rv" style="--d:.06s"><strong><span data-l="en">Reproducibility</span><span data-l="ro">Reproductibilitate</span></strong><span data-l="en">Scenarios generated from fence.json, with a configurable seed.</span><span data-l="ro">Scenarii generate din fence.json, cu seed configurabil.</span></li>
+      <li class="rv" style="--d:.12s"><strong><span data-l="en">Localisation</span><span data-l="ro">Localizare</span></strong><span data-l="en">EN/RO support for the demo interface.</span><span data-l="ro">Suport EN/RO pentru interfața demonstrativă.</span></li>
+    </ul>
+    <p class="built-note rv"><span data-l="en">These are useful components of an integrated prototype, not just a Gazebo animation.</span><span data-l="ro">Acestea sunt componente utile ale unui prototip integrat, nu doar ale unei animații în Gazebo.</span></p>
+
+    <div class="gallery">
+      <figure class="rv"><img src="media/result-overview.jpg" width="1231" height="777" loading="lazy" decoding="async" alt="Gazebo pasture after an inspection flight: yellow route, beams on faults and on escaped animals."><figcaption><span class="sim-tag">Sim</span><span data-l="en">Pasture after a simulated flight</span><span data-l="ro">Pășunea după un zbor simulat</span></figcaption></figure>
+      <figure class="rv" style="--d:.08s"><img src="media/dronecam-F1.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="Simulated inspection camera view of a broken top wire."><figcaption><span class="sim-tag">Sim</span><span data-l="en">Inspection camera · broken wire</span><span data-l="ro">Camera de inspecție · fir rupt</span></figcaption></figure>
+      <figure class="rv" style="--d:.16s"><img src="media/x500-on-pad.jpg" width="1231" height="777" loading="lazy" decoding="async" alt="Simulated X500 drone on its landing pad next to the fence."><figcaption><span class="sim-tag">Sim</span><span data-l="en">X500 on the pad</span><span data-l="ro">X500 pe platformă</span></figcaption></figure>
+    </div>
+    <p class="fine rv" style="margin-top:12px"><span data-l="en">Gazebo simulation frames from the querra-fence README. Boxes in these frames come from the simulator's known positions, not from a trained model.</span><span data-l="ro">Cadre din simularea Gazebo, preluate din README-ul querra-fence. Casetele din aceste cadre provin din pozițiile cunoscute ale simulatorului, nu dintr-un model antrenat.</span></p>
+  </div>
+</section>
+
+<!-- ================= 2 · REALITY ================= -->
+<section class="sec" id="reality" aria-labelledby="reality-t">
+  <div class="wrap">
+    <p class="kicker rv"><span class="num">2</span><span data-l="en">Reality check</span><span data-l="ro">Verificare</span></p>
+    <h2 id="reality-t" class="rv"><span data-l="en">What is real, and <em>what still has to be proven</em></span><span data-l="ro">Ce este real și <em>ce trebuie încă demonstrat</em></span></h2>
+
+    <div class="matrix" role="table" aria-label="Component assessment">
+      <div class="mrow head" role="row"><span role="columnheader"><span data-l="en">Component</span><span data-l="ro">Componentă</span></span><span class="e" role="columnheader"><span data-l="en">Assessment</span><span data-l="ro">Evaluarea mea</span></span><span role="columnheader">Status</span></div>
+      <div class="mrow rv" role="row"><span class="c" role="cell"><span data-l="en">Route planning</span><span data-l="ro">Planificarea traseului</span></span><span class="e" role="cell"><span data-l="en">Implemented in simulation</span><span data-l="ro">Implementată în simulare</span></span><span role="cell"><span class="chip impl"><span data-l="en">In sim</span><span data-l="ro">În simulare</span></span></span></div>
+      <div class="mrow rv" role="row"><span class="c" role="cell">PX4 + MAVLink</span><span class="e" role="cell"><span data-l="en">Documented SITL integration</span><span data-l="ro">Integrare SITL documentată</span></span><span role="cell"><span class="chip doc"><span data-l="en">Documented</span><span data-l="ro">Documentat</span></span></span></div>
+      <div class="mrow rv" role="row"><span class="c" role="cell"><span data-l="en">Fault detection</span><span data-l="ro">Detecția defectelor</span></span><span class="e" role="cell"><span data-l="en">Based on positions known in Gazebo</span><span data-l="ro">Bazată pe pozițiile cunoscute în Gazebo</span></span><span role="cell"><span class="chip sim"><span data-l="en">Simulated only</span><span data-l="ro">Doar simulat</span></span></span></div>
+      <div class="mrow rv" role="row"><span class="c" role="cell"><span data-l="en">Animal detection</span><span data-l="ro">Detectarea animalelor</span></span><span class="e" role="cell"><span data-l="en">Simulated, no real AI validation</span><span data-l="ro">Simulată, fără validare AI reală</span></span><span role="cell"><span class="chip sim"><span data-l="en">Simulated only</span><span data-l="ro">Doar simulat</span></span></span></div>
+      <div class="mrow rv" role="row"><span class="c" role="cell"><span data-l="en">Voltage loss</span><span data-l="ro">Pierderea tensiunii</span></span><span class="e" role="cell"><span data-l="en">Simplified electrical model</span><span data-l="ro">Model electric simplificat</span></span><span role="cell"><span class="chip sim"><span data-l="en">Simulated only</span><span data-l="ro">Doar simulat</span></span></span></div>
+      <div class="mrow rv" role="row"><span class="c" role="cell"><span data-l="en">GPS / HTML report</span><span data-l="ro">Raport GPS/HTML</span></span><span class="e" role="cell"><span data-l="en">Documented generation</span><span data-l="ro">Generare documentată</span></span><span role="cell"><span class="chip doc"><span data-l="en">Documented</span><span data-l="ro">Documentat</span></span></span></div>
+      <div class="mrow rv" role="row"><span class="c" role="cell"><span data-l="en">Transfer to a physical drone</span><span data-l="ro">Transfer pe dronă fizică</span></span><span class="e" role="cell"><span data-l="en">Not validated</span><span data-l="ro">Nevalidat</span></span><span role="cell"><span class="chip nv"><span data-l="en">Not validated</span><span data-l="ro">Nevalidat</span></span></span></div>
+      <div class="mrow rv" role="row"><span class="c" role="cell"><span data-l="en">Streaming to HP server</span><span data-l="ro">Streaming către server HP</span></span><span class="e" role="cell"><span data-l="en">Not implemented in the documented architecture</span><span data-l="ro">Neimplementat în arhitectura documentată</span></span><span role="cell"><span class="chip ni"><span data-l="en">Not implemented</span><span data-l="ro">Neimplementat</span></span></span></div>
+      <div class="mrow rv" role="row"><span class="c" role="cell"><span data-l="en">Mobile app</span><span data-l="ro">Aplicație mobilă</span></span><span class="e" role="cell"><span data-l="en">Planned, not demonstrated</span><span data-l="ro">Planificată, nu demonstrată</span></span><span role="cell"><span class="chip plan"><span data-l="en">Planned</span><span data-l="ro">Planificat</span></span></span></div>
+    </div>
+
+    <div class="critical rv">
+      <strong><span data-l="en">Critical problem: the current detector uses the simulator's ground truth.</span><span data-l="ro">Problema critică: detectorul actual utilizează ground truth-ul simulatorului.</span></strong>
+      <p><span data-l="en">That means the 3/3 faults detected does not yet demonstrate the performance of a computer-vision model. This distinction matters enormously for a pilot with farmers, for investors and for any TRL demonstration.</span><span data-l="ro">Asta înseamnă că rezultatul de 3/3 defecte detectate nu demonstrează încă performanța unui model de computer vision. Această distincție contează enorm pentru un pilot cu fermieri, pentru investitori și pentru orice demonstrație TRL.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3 · ARCHITECTURE ================= -->
+<section class="sec alt grid-bg" id="architecture" aria-labelledby="arch-t">
+  <div class="wrap">
+    <p class="kicker rv"><span class="num">3</span><span data-l="en">Target architecture</span><span data-l="ro">Arhitectura propusă</span></p>
+    <h2 id="arch-t" class="rv"><span data-l="en">Four parts: <em>autonomy, perception, backend, app</em></span><span data-l="ro">Patru componente: <em>autonomie, percepție, backend și aplicație</em></span></h2>
+    <p class="lede rv"><span data-l="en">Keep PX4 and Gazebo, and split the product into four components.</span><span data-l="ro">Aș păstra PX4 și Gazebo, dar aș separa produsul în patru componente: autonomie, percepție, backend și aplicație.</span></p>
+
+    <div class="arch">
+      <div class="node edge rv">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="5" cy="5" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M7.5 7.5l3 3M16.5 7.5l-3 3M7.5 16.5l3-3M16.5 16.5l-3-3"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg></div>
+        <p class="tier">Drone</p><h3>QUERRA Edge</h3>
+        <ul><li>PX4</li><li>Pixhawk</li><li>RGB camera</li><li>Companion computer</li><li>MAVLink + telemetry + video capture</li></ul>
+        <span class="wire" aria-hidden="true"><i></i><i></i></span>
+      </div>
+      <div class="node rv" style="--d:.1s">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h3"/><circle cx="16" cy="16" r="1"/></svg></div>
+        <p class="tier">HP Workstation</p><h3>QUERRA AI</h3>
+        <ul><li>Video ingestion</li><li>YOLO</li><li>Tracking</li><li>TensorRT</li><li>Fault localization</li><li>Event fusion</li><li>Evidence storage</li></ul>
+        <span class="wire" aria-hidden="true"><i></i><i></i></span>
+      </div>
+      <div class="node rv" style="--d:.2s">
+        <div class="icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6M5 11.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/></svg></div>
+        <p class="tier">Backend</p><h3>QUERRA Platform</h3>
+        <ul><li>FastAPI</li><li>PostgreSQL/PostGIS</li><li>Object storage</li><li>Missions</li><li>Assets</li><li>Faults</li><li>Reports</li><li>Users</li></ul>
+        <span class="wire" aria-hidden="true"><i></i><i></i></span>
+      </div>
+      <div class="node rv" style="--d:.3s">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="13" height="10" rx="1.5"/><path d="M6 18h6M9 14v4"/><rect x="16.5" y="8" width="5" height="12" rx="1.2"/></svg></div>
+        <p class="tier">App</p><h3>Web + Mobile</h3>
+        <ul><li>Live map</li><li>Fault evidence</li><li>Alerts</li><li>Work orders</li></ul>
+      </div>
+    </div>
+    <div class="linkbar rv"><span class="lk">Wi-Fi / LTE · MAVLink / telemetry · WebRTC / video</span></div>
+
+    <div class="safety rv">
+      <svg class="shield" viewBox="0 0 48 48" fill="none" stroke="#7FD1A8" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z"/><path d="M17 24l5 5 9-10" stroke-linecap="round"/></svg>
+      <div>
+        <strong><span data-l="en">Flight safety never depends on the link.</span><span data-l="ro">Siguranța zborului nu depinde de conexiune.</span></strong>
+        <p><span data-l="en">Run the main inference on the HP server, as planned, but keep flight control, obstacle avoidance and safety procedures independent of the server connection. Losing LTE must not mean losing control of the drone. Streaming must not become a critical dependency for flight safety.</span><span data-l="ro">Aș executa inferența principală pe serverul HP, așa cum ți-ai propus, dar aș păstra controlul zborului, evitarea obstacolelor și procedurile de siguranță independente de conexiunea cu serverul. În acest fel, pierderea conexiunii LTE nu înseamnă pierderea controlului dronei. Streamingul nu trebuie să devină o dependență critică pentru siguranța zborului.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4 · ROADMAP ================= -->
+<section class="sec roadmap" id="roadmap" aria-labelledby="road-t">
+  <div class="wrap">
+    <p class="kicker rv"><span class="num">4</span><span data-l="en">Proposed roadmap</span><span data-l="ro">Roadmap propus</span></p>
+    <h2 id="road-t" class="rv"><span data-l="en">From simulation <em>to a commercial MVP</em></span><span data-l="ro">De la simulare <em>la MVP comercial</em></span></h2>
+    <p class="lede rv"><span data-l="en">Five phases, each closed by a gate that has to be passed with evidence, not declared.</span><span data-l="ro">Cinci etape, fiecare închisă de un gate care se trece cu dovezi, nu prin declarație.</span></p>
+
+    <div class="trl rv" id="trl">
+      <div class="trl-top"><strong><span data-l="en">TRL evolution</span><span data-l="ro">Evoluția TRL</span></strong><span class="fine"><span data-l="en">Dashed = target, not achieved</span><span data-l="ro">Punctat = țintă, neatinsă</span></span></div>
+      <div class="trl-bar" aria-label="TRL 1 to 9: TRL 3 today, TRL 4 and 5 are targets">
+        <div class="trl-seg done" style="--d:0s"><span>1</span></div>
+        <div class="trl-seg done" style="--d:.12s"><span>2</span></div>
+        <div class="trl-seg now" style="--d:.24s"><span>3</span></div>
+        <div class="trl-seg tgt" style="--d:.5s"><span>4</span></div>
+        <div class="trl-seg tgt" style="--d:.7s"><span>5</span></div>
+        <div class="trl-seg"><span>6</span></div>
+        <div class="trl-seg"><span>7</span></div>
+        <div class="trl-seg"><span>8</span></div>
+        <div class="trl-seg"><span>9</span></div>
+      </div>
+      <div class="trl-keys">
+        <div class="k-now"><b><span data-l="en">Today · TRL 3</span><span data-l="ro">Azi · TRL 3</span></b><span data-l="en">Simulation stage (self-assessed).</span><span data-l="ro">Etapa de simulare (autoevaluare).</span></div>
+        <div class="k-t4"><b><span data-l="en">Target · TRL 4 · Phase 0–1</span><span data-l="ro">Țintă · TRL 4 · Phase 0–1</span></b><span data-l="en">Validation of integrated components in a lab environment, not obtained automatically because a simulation exists.</span><span data-l="ro">Validarea componentelor integrate într-un mediu de laborator, nu statut obținut automat prin existența simulării.</span></div>
+        <div class="k-t5"><b><span data-l="en">Target · TRL 5 · Phase 2–3</span><span data-l="ro">Țintă · TRL 5 · Phase 2–3</span></b><span data-l="en">Validation in relevant conditions, beyond Gazebo.</span><span data-l="ro">Validare în condiții relevante, dincolo de Gazebo.</span></div>
+      </div>
+    </div>
+
+    <div class="tl" id="tl">
+      <div class="tl-rail" aria-hidden="true"><div class="tl-fill"></div></div>
+      <div class="tl-head" aria-hidden="true"></div>
+
+      <article class="phase here" aria-labelledby="p0">
+        <div class="when"><div class="m">NOV</div><div class="y">2026</div><div class="d"><span data-l="en">14–27 November 2026</span><span data-l="ro">14–27 noiembrie 2026</span></div></div>
+        <span class="knot" aria-hidden="true"></span>
+        <div class="card">
+          <span class="here-flag"><span data-l="en">You are here</span><span data-l="ro">Ești aici</span></span>
+          <span class="trl-tag"><span data-l="en">→ TRL 4 target</span><span data-l="ro">→ țintă TRL 4</span></span>
+          <p class="ph">Phase 0</p><h3 id="p0">Stabilize &amp; measure</h3>
+          <ul data-l="en"><li>Reproduce the demo on Linux, not only macOS.</li><li>Automated tests for route generation and geolocation.</li><li>20–30 randomized scenarios with different fault positions.</li><li>Dataset export from Gazebo: RGB + ground truth.</li><li>Remove ground-truth leaks from the detector interface.</li></ul>
+          <ul data-l="ro"><li>Reproducerea demo-ului pe Linux, nu doar macOS.</li><li>Teste automate pentru route generation și geolocalizare.</li><li>20–30 de scenarii randomizate, cu poziții diferite ale defectelor.</li><li>Export dataset din Gazebo: RGB + ground truth.</li><li>Eliminarea scurgerilor de ground truth din interfața detectorului.</li></ul>
+          <p class="gate"><span class="gp">Gate</span><span data-l="en">Reproducible SITL missions and a dataset separate from the detection logic.</span><span data-l="ro">Misiuni SITL reproductibile și dataset separat de logica de detecție.</span></p>
+        </div>
+      </article>
+
+      <article class="phase" aria-labelledby="p1">
+        <div class="when"><div class="m">DEC</div><div class="y">2026</div></div>
+        <span class="knot" aria-hidden="true"></span>
+        <div class="card">
+          <span class="trl-tag"><span data-l="en">→ TRL 4 target</span><span data-l="ro">→ țintă TRL 4</span></span>
+          <p class="ph">Phase 1</p><h3 id="p1">First actual AI</h3>
+          <ul data-l="en"><li>Real dataset with posts, wires, vegetation and faults staged under safe conditions.</li><li>Baseline YOLO model for posts, animals and vegetation.</li><li>Separate model or geometric analysis for broken wires.</li><li>Offline inference on the HP, then processing of recorded video.</li><li>Evaluation on test locations unseen in training.</li></ul>
+          <ul data-l="ro"><li>Dataset real cu stâlpi, fire, vegetație și defecte montate în condiții sigure.</li><li>Model baseline YOLO pentru stâlpi, animale și vegetație.</li><li>Model separat sau analiză geometrică pentru fire rupte.</li><li>Offline inference pe HP, apoi procesare de video înregistrat.</li><li>Evaluare pe locații de test necunoscute la antrenare.</li></ul>
+          <p class="gate"><span class="gp">Gate</span><span data-l="en">Show detection of real faults unseen in training and report precision, recall and false alarms.</span><span data-l="ro">Demonstrăm detecția unor defecte reale nevăzute în antrenare și raportăm precision, recall și false alarms.</span></p>
+        </div>
+      </article>
+
+      <article class="phase" aria-labelledby="p2">
+        <div class="when"><div class="m" data-l="en">JAN</div><div class="m" data-l="ro">IAN</div><div class="y">2027</div></div>
+        <span class="knot" aria-hidden="true"></span>
+        <div class="card">
+          <span class="trl-tag"><span data-l="en">→ TRL 5 target</span><span data-l="ro">→ țintă TRL 5</span></span>
+          <p class="ph">Phase 2</p><h3 id="p2">Hardware-in-the-loop &amp; field tests</h3>
+          <ul data-l="en"><li>PX4 HITL and failsafe verification.</li><li>Real camera connected to the companion computer.</li><li>Video streaming to the HP server.</li><li>Geolocation of findings with timestamp, position and orientation sync.</li><li>First capture tests on real fences, no autonomous flight near animals.</li></ul>
+          <ul data-l="ro"><li>PX4 HITL și verificarea failsafe-urilor.</li><li>Cameră reală conectată la companion computer.</li><li>Video streaming către serverul HP.</li><li>Geolocalizarea constatărilor cu sincronizare timestamp, poziție și orientare.</li><li>Primele teste de captură pe garduri reale, fără zbor autonom lângă animale.</li></ul>
+          <p class="gate"><span class="gp">Gate</span><span data-l="en">Real video, real telemetry and a correct GPS report in a supervised test.</span><span data-l="ro">Video real, telemetry reală și raport GPS corect la un test supravegheat.</span></p>
+        </div>
+      </article>
+
+      <article class="phase" aria-labelledby="p3">
+        <div class="when"><div class="m">FEB–MAR</div><div class="y">2027</div></div>
+        <span class="knot" aria-hidden="true"></span>
+        <div class="card">
+          <span class="trl-tag"><span data-l="en">→ TRL 5 target</span><span data-l="ro">→ țintă TRL 5</span></span>
+          <p class="ph">Phase 3</p><h3 id="p3">Pilot product</h3>
+          <ul data-l="en"><li>Fence inspection with an authorised operator, flying under the applicable rules.</li><li>Fault map, photo evidence, severity and repair status.</li><li>Alert validation together with the farmer.</li><li>Measuring time saved versus manual inspection.</li><li>First commercial discussions based on results.</li></ul>
+          <ul data-l="ro"><li>Inspecție de gard cu operator autorizat și zbor conform regulilor aplicabile.</li><li>Hartă a defectelor, dovezi foto, severitate și status de reparație.</li><li>Validarea alertei împreună cu fermierul.</li><li>Măsurarea timpului economisit față de inspecția manuală.</li><li>Primele discuții comerciale bazate pe rezultate.</li></ul>
+          <p class="gate"><span class="gp">Gate</span><span data-l="en">At least two pilot sites, measurable results and at least one customer willing to run a paid test.</span><span data-l="ro">Minimum două locații pilot, rezultate măsurabile și cel puțin un client dispus să testeze plătit.</span></p>
+        </div>
+      </article>
+
+      <article class="phase" aria-labelledby="p4">
+        <div class="when"><div class="m">Q2–Q3</div><div class="y">2027</div></div>
+        <span class="knot" aria-hidden="true"></span>
+        <div class="card">
+          <p class="ph">Phase 4</p><h3 id="p4">Commercial MVP</h3>
+          <ul data-l="en"><li>Multi-farm tenancy and subscriptions.</li><li>Recurring missions and comparison between inspections.</li><li>Integration with physical voltage monitoring, if tests justify the investment.</li><li>Web dashboard and mobile app.</li><li>Expansion to other types of linear inspection.</li></ul>
+          <ul data-l="ro"><li>Multi-farm tenancy și abonamente.</li><li>Misiuni recurente și comparație între inspecții.</li><li>Integrare cu monitorizarea fizică a tensiunii, dacă testele justifică investiția.</li><li>Dashboard web și aplicație mobilă.</li><li>Extindere spre alte tipuri de inspecție liniară.</li></ul>
+          <p class="gate"><span class="gp">Gate</span><span data-l="en">Recurring customers, demonstrable savings and a sustainable cost per inspection.</span><span data-l="ro">Clienți recurenți, economie demonstrabilă și cost per inspection sustenabil.</span></p>
+        </div>
+      </article>
+    </div>
+
+    <p class="disclaimer rv"><span data-l="en">This is a target calendar, not a guarantee: hardware availability, real data and flight approvals can delay the phases.</span><span data-l="ro">Acesta este un calendar-țintă, nu o garanție: disponibilitatea hardware-ului, datele reale și aprobările de zbor pot întârzia etapele.</span></p>
+  </div>
+</section>
+
+<!-- ================= 5 · BACKLOG ================= -->
+<section class="sec alt" id="backlog" aria-labelledby="bl-t">
+  <div class="wrap">
+    <p class="kicker rv"><span class="num">5</span><span data-l="en">Technical priorities for the first sprints</span><span data-l="ro">Prioritățile tehnice pentru primele sprinturi</span></p>
+    <h2 id="bl-t" class="rv">Engineering <em>backlog</em></h2>
+    <div class="board-top rv">
+      <div class="ringwrap"><svg viewBox="0 0 74 74" aria-hidden="true"><circle cx="37" cy="37" r="31" fill="none" stroke="rgba(246,241,230,.14)" stroke-width="6"/><circle cx="37" cy="37" r="31" fill="none" stroke="#F0B14A" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 194.8"/></svg><b>0/8</b></div>
+      <p><strong><span data-l="en">0/8 completed</span><span data-l="ro">0/8 finalizate</span></strong><span data-l="en">Status as of the review date, 14 November 2026.</span><span data-l="ro">Status la data analizei, 14 noiembrie 2026.</span></p>
+    </div>
+    <div class="board">
+      <div class="col c0 rv"><h3><span class="prio p0">P0</span><span data-l="en">Now</span><span data-l="ro">Acum</span></h3>
+        <div class="tasks">
+          <div class="task"><p class="t">Decouple simulated detector from Gazebo ground truth</p><p class="s">Detector interface + independent perception pipeline</p></div>
+          <div class="task"><p class="t">Build synthetic dataset exporter</p><p class="s">RGB, labels, depth and per-frame camera pose</p></div>
+          <div class="task"><p class="t">Create scenario regression tests</p><p class="s">Multiple random seeds, routes, geolocation and failures</p></div>
+          <div class="task"><p class="t">Integrate real recorded video</p><p class="s">Run the same detection API on MP4 and simulated frames</p></div>
+        </div>
+      </div>
+      <div class="col rv" style="--d:.1s"><h3><span class="prio p1">P1</span><span data-l="en">Next</span><span data-l="ro">Următor</span></h3>
+        <div class="tasks">
+          <div class="task"><p class="t">Implement mission event schema</p><p class="s">Timestamp, GPS, confidence, class, image evidence</p></div>
+          <div class="task"><p class="t">Build FastAPI ingestion and PostGIS</p><p class="s">Store mission, flight telemetry, findings and geometries</p></div>
+          <div class="task"><p class="t">Build stream gateway</p><p class="s">Camera → companion → HP, with reconnect and buffering</p></div>
+        </div>
+      </div>
+      <div class="col rv" style="--d:.2s"><h3><span class="prio p2">P2</span><span data-l="en">Later</span><span data-l="ro">Mai târziu</span></h3>
+        <div class="tasks">
+          <div class="task"><p class="t">Create initial mobile-friendly dashboard</p><p class="s">Map, event review, status and report export</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6 · RISKS ================= -->
+<section class="sec" id="risks" aria-labelledby="risk-t">
+  <div class="wrap">
+    <p class="kicker rv"><span class="num">6</span><span data-l="en">Before buying a drone</span><span data-l="ro">Înainte de cumpărarea dronei</span></p>
+    <h2 id="risk-t" class="rv"><span data-l="en">Three engineering risks <em>to solve first</em></span><span data-l="ro">Trei riscuri inginerești <em>de rezolvat întâi</em></span></h2>
+    <div class="risks">
+      <article class="risk rv">
+        <span class="big" aria-hidden="true">1</span>
+        <div class="viz" aria-hidden="true"><svg viewBox="0 0 160 74"><g stroke="rgba(246,241,230,.12)"><path d="M0 18.5h160M0 37h160M0 55.5h160"/><path d="M20 0v74M40 0v74M60 0v74M80 0v74M100 0v74M120 0v74M140 0v74"/></g><rect x="60" y="0" width="20" height="74" fill="rgba(240,177,74,.25)"/><path d="M0 44 L160 30" stroke="#F0B14A" stroke-width=".8"/><path d="M0 44 L160 30" stroke="#F0B14A" stroke-width="6" opacity=".12"/></svg></div>
+        <h3><span data-l="en">Wires are much harder to detect than posts</span><span data-l="ro">Firele sunt mult mai greu de detectat decât stâlpii</span></h3>
+        <p><span data-l="en">The simulated camera is 640×400 pixels, 69° HFOV, and the drone flies at 12 metres. At this resolution thin wires can occupy less than a pixel, depending on distance and orientation.</span><span data-l="ro">Camera simulată are 640×400 pixeli, 69° HFOV, iar drona zboară la 12 metri. La această rezoluție, firele subțiri pot ocupa sub un pixel, în funcție de distanță și orientare.</span></p>
+        <p class="fix"><b><span data-l="en">Approach</span><span data-l="ro">Abordare</span></b><span data-l="en">Start with fallen posts and vegetation. For broken wires, test higher-resolution cameras, different angles and slower inspections.</span><span data-l="ro">Aș începe cu stâlpi căzuți și vegetație. Pentru fire rupte, aș testa camere de rezoluție mai mare, unghiuri diferite și inspecții la viteză redusă.</span></p>
+      </article>
+      <article class="risk rv" style="--d:.1s">
+        <span class="big" aria-hidden="true">2</span>
+        <div class="viz" aria-hidden="true"><svg viewBox="0 0 160 74"><path d="M0 50 h18 l4 -36 l4 36 h28 l4 -36 l4 36 h28 l4 -36 l4 36 h28 l4 -36 l4 36 h22" fill="none" stroke="#86B8E8" stroke-width="1.6"/><text x="118" y="16" fill="#E9846B" font-family="monospace" font-size="16">?</text><path d="M128 22 l-14 18" stroke="#E9846B" stroke-dasharray="3 3"/></svg></div>
+        <h3><span data-l="en">Sensing voltage from the air is not solved</span><span data-l="ro">Detectarea tensiunii din aer nu este rezolvată</span></h3>
+        <p><span data-l="en">The current model simulates voltage variation but does not demonstrate actually measuring an electric fence's pulses from a distance.</span><span data-l="ro">Modelul actual simulează variația tensiunii, dar nu demonstrează măsurarea efectivă a impulsurilor unui gard electric de la distanță.</span></p>
+        <p class="fix"><b><span data-l="en">Approach</span><span data-l="ro">Abordare</span></b><span data-l="en">Separate visual detection from electrical measurement. For an MVP, sensors installed on the fence are a far more realistic technical hypothesis than assuming the drone can measure voltage accurately in flight.</span><span data-l="ro">Aș separa funcționalitatea de detecție vizuală de măsurarea electrică. Pentru un MVP, monitorizarea prin senzori instalați pe gard este o ipoteză tehnică mult mai realistă decât presupunerea că drona poate măsura precis tensiunea din zbor.</span></p>
+      </article>
+      <article class="risk rv" style="--d:.2s">
+        <span class="big" aria-hidden="true">3</span>
+        <div class="viz" aria-hidden="true"><svg viewBox="0 0 160 74"><path d="M0 52 H160" stroke="#C9D8CC" stroke-opacity=".6"/><path d="M0 40 H160" stroke="#F0B14A" stroke-dasharray="5 5"/><circle cx="96" cy="34" r="16" fill="#1F3A2B" stroke="#2F5A43"/><path d="M96 50 v14" stroke="#4A524C" stroke-width="3"/><circle cx="96" cy="40" r="5" fill="none" stroke="#E9846B" stroke-width="1.6"/><text x="4" y="66" fill="rgba(243,237,224,.5)" font-family="monospace" font-size="9">2.5 m</text></svg></div>
+        <h3><span data-l="en">A geometrically valid route is not automatically safe to fly</span><span data-l="ro">Un traseu valid geometric nu este automat sigur pentru zbor</span></h3>
+        <p><span data-l="en">A 2.5-metre offset from the fence does not guarantee avoiding trees, cables and other obstacles. No-fly zones, safety margins, terrain checks and failsafe procedures are needed.</span><span data-l="ro">Offset-ul de 2,5 metri față de gard nu garantează evitarea arborilor, a cablurilor și a altor obstacole. Trebuie să introduci zone interzise, marje de siguranță, verificarea terenului și proceduri failsafe.</span></p>
+        <p class="fix"><b><span data-l="en">Approach</span><span data-l="ro">Abordare</span></b><span data-l="en">Test the mission at a safe distance from the fence first, then approach progressively under controlled conditions.</span><span data-l="ro">Aș testa întâi misiunea la distanță sigură de gard, apoi apropierea progresivă în condiții controlate.</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7 · IP ================= -->
+<section class="sec alt grid-bg" id="ip" aria-labelledby="ip-t">
+  <div class="wrap">
+    <p class="kicker rv"><span class="num">7</span><span data-l="en">Where valuable IP can appear</span><span data-l="ro">Unde poate apărea proprietatea intelectuală valoroasă</span></p>
+    <h2 id="ip-t" class="rv">Fence Health <em>Intelligence Engine</em></h2>
+    <p class="lede rv"><span data-l="en">Don't try to differentiate QUERRA as "a drone with YOLO". Visual inspection products already exist.</span><span data-l="ro">Nu aș încerca să diferențiez QUERRA prin „o dronă cu YOLO”. Există deja produse de inspecție vizuală.</span></p>
+    <div class="ip">
+      <div class="cap rv"><div class="ci"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="7" height="14" rx="1"/><rect x="14" y="5" width="7" height="14" rx="1"/><path d="M10 12h4M12.5 10.5 14 12l-1.5 1.5"/></svg></div><h3>Change detection</h3><p><span data-l="en">Identifies what changed between two inspections.</span><span data-l="ro">Identifică ce s-a modificat între două inspecții.</span></p></div>
+      <div class="cap rv" style="--d:.06s"><div class="ci"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><h3>Fault localization</h3><p><span data-l="en">Points to the fence section that needs checking.</span><span data-l="ro">Indică porțiunea de gard care necesită verificare.</span></p></div>
+      <div class="cap rv" style="--d:.12s"><div class="ci"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 16l4-5 4 3 6-8"/><path d="M15 6h4v4"/></svg></div><h3>Risk prediction</h3><p><span data-l="en">Estimates the areas with a higher probability of degradation.</span><span data-l="ro">Estimează zonele cu probabilitate crescută de degradare.</span></p></div>
+      <div class="cap rv"><div class="ci"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="12" cy="13" r="3"/><path d="M8 7.5l2 3.5M16 7.5l-2 3.5M8 16.5l2-2"/></svg></div><h3>Multi-sensor fusion</h3><p><span data-l="en">Correlates images, electrical measurements and history.</span><span data-l="ro">Corelează imagini, măsurători electrice și istoric.</span></p></div>
+      <div class="cap rv" style="--d:.06s"><div class="ci"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h1M4 12h1M4 18h1"/></svg></div><h3>Maintenance prioritization</h3><p><span data-l="en">Recommends the order of interventions.</span><span data-l="ro">Recomandă ordinea intervențiilor.</span></p></div>
+      <div class="cap rv" style="--d:.12s"><div class="ci"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></div><h3>Drone-independent software</h3><p><span data-l="en">Allows the hardware platform to be swapped.</span><span data-l="ro">Permite schimbarea platformei hardware.</span></p></div>
+    </div>
+    <div class="ip-note rv">
+      <p><span data-l="en">This is where a competitive advantage can be built: real data collected over time, validated models and a maintenance workflow the farmer comes to rely on.</span><span data-l="ro">Aici se poate construi un avantaj competitiv: date reale colectate în timp, modele validate și un workflow de mentenanță pe care fermierul ajunge să se bazeze.</span></p>
+      <p class="warn"><span data-l="en">We cannot yet claim these capabilities are unique on the market without a dedicated competitive analysis.</span><span data-l="ro">Nu putem susține încă faptul că aceste capacități ar fi unice pe piață fără o analiză competitivă dedicată.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 8 · NEXT DEMO ================= -->
+<section class="sec" id="next" aria-labelledby="next-t">
+  <div class="wrap">
+    <p class="kicker rv"><span class="num">8</span><span data-l="en">By 27 November 2026</span><span data-l="ro">Până pe 27 noiembrie 2026</span></p>
+    <h2 id="next-t" class="rv">AI-powered Fence Inspection <em>— v0.2</em></h2>
+    <div class="demo-head rv"><span class="target">Next demo target</span><span class="fine"><span data-l="en">The demonstration we want to see:</span><span data-l="ro">Demonstrația pe care aș vrea să o văd:</span></span></div>
+
+    <div class="pipe" id="pipe" role="list">
+      <span class="bar" aria-hidden="true"></span>
+      <div role="listitem" class="step"><span class="dot"><svg viewBox="0 0 24 24"><path d="M3 18h18M5 18V9M10 18V9M15 18V9M20 18V9M3 11h18M3 15h18"/></svg></span><p class="no">01</p><p><span data-l="en">Gazebo automatically generates a fence and faults at positions unknown to the detector.</span><span data-l="ro">Gazebo generează automat un gard și defecte în poziții necunoscute detectorului.</span></p></div>
+      <div role="listitem" class="step"><span class="dot"><svg viewBox="0 0 24 24"><circle cx="5" cy="5" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/></svg></span><p class="no">02</p><p><span data-l="en">The X500 drone flies the PX4 mission.</span><span data-l="ro">Drona X500 zboară misiunea PX4.</span></p></div>
+      <div role="listitem" class="step"><span class="dot"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 7l1.5-2.5h5L16 7"/></svg></span><p class="no">03</p><p><span data-l="en">The camera produces images.</span><span data-l="ro">Camera produce imagini.</span></p></div>
+      <div role="listitem" class="step"><span class="dot"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 2"/><rect x="8" y="9" width="7" height="6" rx="1"/><path d="M15 15l3 3"/></svg></span><p class="no">04</p><p><span data-l="en">The computer-vision model processes the images without reading fault positions from the simulator.</span><span data-l="ro">Modelul de computer vision procesează imaginile, fără să citească pozițiile defectelor din simulator.</span></p></div>
+      <div role="listitem" class="step"><span class="dot"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><path d="M9 9.5h6M12 6.5v6"/></svg></span><p class="no">05</p><p><span data-l="en">The system generates events with confidence and estimated coordinates.</span><span data-l="ro">Sistemul generează evenimente cu confidence și coordonate estimate.</span></p></div>
+      <div role="listitem" class="step eval"><span class="dot"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 13l2 2 4-4"/></svg></span><p class="no">06</p><p><span data-l="en">The report compares detections with ground truth, only at the evaluation stage.</span><span data-l="ro">Raportul compară detecțiile cu ground truth-ul, exclusiv în etapa de evaluare.</span></p></div>
+    </div>
+
+    <p class="minimum rv"><b><span data-l="en">Minimum acceptable:</span><span data-l="ro">Minimum acceptabil:</span></b> <span data-l="en">an independent, working pipeline for one fault class, even if initial performance is modest. An imperfect model evaluated correctly beats a demo with 100% detection obtained from ground truth.</span><span data-l="ro">pipeline independent funcțional pentru o clasă de defect, chiar dacă performanța inițială este modestă. Aș prefera un model imperfect evaluat corect, în locul unui demo cu 100% detecție obținută din ground truth.</span></p>
+    <p class="trl-note rv"><span data-l="en">Reaching TRL 4 is treated as a goal of validating integrated components in a lab environment, not a status obtained automatically because a simulation exists. TRL 5 will need validation in relevant conditions, beyond Gazebo.</span><span data-l="ro">Aș trata atingerea TRL 4 ca obiectiv de validare a componentelor integrate într-un mediu de laborator, nu ca statut obținut automat prin existența simulării. TRL 5 va necesita validare în condiții relevante, dincolo de Gazebo.</span></p>
+
+    <div class="verdict rv">
+      <p class="kicker"><span data-l="en">Verdict</span><span data-l="ro">Verdictul meu</span></p>
+      <p class="q" style="margin-top:12px"><span data-l="en">Keep <em>querra-fence</em> as the main R&amp;D platform.</span><span data-l="ro">Păstrează <em>querra-fence</em> ca platformă principală de R&amp;D.</span></p>
+      <p class="why"><span data-l="en">Don't buy a DJI Mini yet just to continue this roadmap: the current architecture is PX4/MAVLink, and moving to DJI is not a simple controller swap.</span><span data-l="ro">Nu cumpăra încă DJI Mini doar pentru a continua acest roadmap: arhitectura ta actuală este PX4/MAVLink, iar trecerea la DJI nu este o simplă schimbare de controller.</span></p>
+      <ol class="ms" id="ms">
+        <li style="--d:0s"><span class="n">Milestone 1</span><strong>Simulated flight, real perception</strong><span data-l="en">Next</span><span data-l="ro">Următorul</span></li>
+        <li style="--d:.5s"><span class="n">Milestone 2</span><strong>Real video, real telemetry, validated findings</strong><span data-l="en">Then</span><span data-l="ro">Apoi</span></li>
+        <li style="--d:1s"><span class="n">Milestone 3</span><strong><span data-l="en">Serious investment in the pilot drone</span><span data-l="ro">Investiție serioasă în drona de pilot</span></strong><span data-l="en">Only after the first two</span><span data-l="ro">Abia după primele două</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="row">
+      <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="11" y="11" width="10" height="10" rx="2" fill="#C98A1C"/></svg><span>QUERRA</span></a>
+      <a href="https://github.com/CosminBMemetea/querra-fence" rel="noopener">github.com/CosminBMemetea/querra-fence</a>
+    </div>
+    <p><strong><span data-l="en">Target calendar, not a guarantee.</span><span data-l="ro">Calendar-țintă, nu o garanție.</span></strong> <span data-l="en">Hardware availability, real data and flight approvals can delay the phases. TRL 4 and TRL 5 are targets, not achieved levels.</span><span data-l="ro">Disponibilitatea hardware-ului, datele reale și aprobările de zbor pot întârzia etapele. TRL 4 și TRL 5 sunt ținte, nu niveluri atinse.</span></p>
+    <p class="lim"><span data-l="en">Evaluation limitation: the README and configuration were inspected, but the Python implementations, tests and logs were not fully verified through a clone of the repository. The assessment above therefore separates documented features from independently validated ones.</span><span data-l="ro">Limitarea evaluării: am putut inspecta README-ul și configurația, dar nu am putut verifica integral implementările Python, testele și logurile printr-o clonare a repository-ului. Evaluarea de mai sus separă, prin urmare, funcționalitățile documentate de cele validate independent.</span></p>
+    <p class="lim"><span data-l="en">Simulation images: querra-fence README (Gazebo Harmonic). Product names are used only descriptively; QUERRA is not affiliated with their owners. Demo preview, not indexed.</span><span data-l="ro">Imagini de simulare: README querra-fence (Gazebo Harmonic). Denumirile de produse sunt folosite doar descriptiv; QUERRA nu este afiliată cu proprietarii lor. Previzualizare demo, neindexată.</span></p>
+  </div>
+</footer>
+</body>
+</html>
