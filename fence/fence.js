@@ -11,7 +11,7 @@
     doc.lang = l;
     $$('[data-set-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.setLang === l)); });
     try { localStorage.setItem('querra-lang', l); } catch (e) {}
-    document.title = l === 'ro' ? 'QUERRA Fence · Analiză tehnică și roadmap 2026–2027' : 'QUERRA Fence · Technical Review & Roadmap 2026–2027';
+    document.title = {ro: 'QUERRA Fence · Analiză tehnică și roadmap 2026–2027', pl: 'QUERRA Fence · Przegląd techniczny i roadmapa 2026–2027'}[l] || 'QUERRA Fence · Technical Review & Roadmap 2026–2027';
     onScroll();
   }
   $$('[data-set-lang]').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.setLang); }); });
@@ -135,5 +135,5 @@
     }, { threshold: 0.3 }).observe(pipe);
   }
 
-  setLang(doc.lang === 'ro' ? 'ro' : 'en');
+  setLang(doc.lang === 'ro' || doc.lang === 'pl' ? doc.lang : 'en');
 })();
