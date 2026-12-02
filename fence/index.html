@@ -37,6 +37,7 @@
       <li><a href="#today"><span data-l="en">Today</span><span data-l="ro">Azi</span><span data-l="pl">Dziś</span></a></li>
       <li><a href="#reality"><span data-l="en">Real vs. to prove</span><span data-l="ro">Real vs. de demonstrat</span><span data-l="pl">Realne vs. do udowodnienia</span></a></li>
       <li><a href="#architecture"><span data-l="en">Architecture</span><span data-l="ro">Arhitectură</span><span data-l="pl">Architektura</span></a></li>
+      <li><a href="#talk"><span data-l="en">How it talks</span><span data-l="ro">Cum comunică</span><span data-l="pl">Komunikacja</span></a></li>
       <li><a href="#roadmap">Roadmap</a></li>
       <li><a href="#backlog">Backlog</a></li>
       <li><a href="#risks"><span data-l="en">Risks</span><span data-l="ro">Riscuri</span><span data-l="pl">Ryzyka</span></a></li>
@@ -273,6 +274,144 @@
         <strong><span data-l="en">Flight safety never depends on the link.</span><span data-l="ro">Siguranța zborului nu depinde de conexiune.</span><span data-l="pl">Bezpieczeństwo lotu nigdy nie zależy od łącza.</span></strong>
         <p><span data-l="en">Run the main inference on the HP server, as planned, but keep flight control, obstacle avoidance and safety procedures independent of the server connection. Losing LTE must not mean losing control of the drone. Streaming must not become a critical dependency for flight safety.</span><span data-l="ro">Aș executa inferența principală pe serverul HP, așa cum ți-ai propus, dar aș păstra controlul zborului, evitarea obstacolelor și procedurile de siguranță independente de conexiunea cu serverul. În acest fel, pierderea conexiunii LTE nu înseamnă pierderea controlului dronei. Streamingul nu trebuie să devină o dependență critică pentru siguranța zborului.</span><span data-l="pl">Główna inferencja ma działać na serwerze HP, zgodnie z planem, ale sterowanie lotem, omijanie przeszkód i procedury bezpieczeństwa muszą być niezależne od połączenia z serwerem. Utrata LTE nie może oznaczać utraty kontroli nad dronem. Streaming nie może stać się krytyczną zależnością dla bezpieczeństwa lotu.</span></p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW THE PARTS TALK (today's test setup) ================= -->
+<section class="sec talk" id="talk" aria-labelledby="talk-t" data-mode="all" data-view="plain">
+  <div class="wrap">
+    <p class="kicker rv"><span class="num">↻</span><span data-l="en">Today's test setup · 30 November 2026</span><span data-l="ro">Configurația de test de azi · 30 noiembrie 2026</span><span data-l="pl">Dzisiejsze stanowisko testowe · 30 listopada 2026</span></p>
+    <h2 id="talk-t" class="rv"><span data-l="en">How the parts talk: <em>one office, a few narrow pipes</em></span><span data-l="ro">Cum comunică părțile: <em>un birou, câteva conducte înguste</em></span><span data-l="pl">Jak części rozmawiają: <em>jedno biuro, kilka wąskich rur</em></span></h2>
+    <p class="lede rv"><span data-l="en">The robots are simulated on my laptop. Their brain runs on a Jetson in another city. Between them: Tailscale, a private, encrypted network over the internet. Pick a mission to see what travels, and switch the words between plain and technical.</span><span data-l="ro">Roboții sunt simulați pe laptopul meu. Creierul lor rulează pe un Jetson, în alt oraș. Între ei: Tailscale, o rețea privată și criptată peste internet. Alege o misiune ca să vezi ce circulă și comută între cuvinte simple și termeni tehnici.</span><span data-l="pl">Roboty są symulowane na moim laptopie. Ich mózg działa na Jetsonie w innym mieście. Pomiędzy nimi: Tailscale, prywatna, szyfrowana sieć przez internet. Wybierz misję, aby zobaczyć, co płynie, i przełącz słowa między prostymi a technicznymi.</span></p>
+
+    <div class="talk-ctl rv">
+      <div class="seg" role="group" aria-label="Mission">
+        <button type="button" data-mode="all" aria-pressed="true"><span data-l="en">Both robots</span><span data-l="ro">Ambii roboți</span><span data-l="pl">Oba roboty</span></button>
+        <button type="button" data-mode="drone" aria-pressed="false"><span data-l="en">Drone</span><span data-l="ro">Drona</span><span data-l="pl">Dron</span></button>
+        <button type="button" data-mode="ugv" aria-pressed="false"><span data-l="en">Ground robot</span><span data-l="ro">Robotul terestru</span><span data-l="pl">Robot naziemny</span></button>
+      </div>
+      <div class="seg v" role="group" aria-label="Words">
+        <button type="button" data-view="plain" aria-pressed="true"><span data-l="en">Plain words</span><span data-l="ro">Cuvinte simple</span><span data-l="pl">Prostymi słowami</span></button>
+        <button type="button" data-view="eng" aria-pressed="false"><span data-l="en">Engineer words</span><span data-l="ro">Termeni tehnici</span><span data-l="pl">Językiem inżyniera</span></button>
+      </div>
+    </div>
+
+    <div class="tk rv">
+      <!-- the laptop: the simulated robots -->
+      <article class="tk-box tk-mac">
+        <p class="tier"><span data-l="en">My laptop · the simulator</span><span data-l="ro">Laptopul meu · simulatorul</span><span data-l="pl">Mój laptop · symulator</span></p>
+        <h3><span class="vp"><span data-l="en">The simulated robots</span><span data-l="ro">Roboții simulați</span><span data-l="pl">Symulowane roboty</span></span><span class="ve">Mac · Gazebo Harmonic</span></h3>
+        <ul class="tk-list">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M5 18V9M10 18V9M15 18V9M20 18V9M3 11h18M3 15h18"/></svg><span><span class="vp"><span data-l="en">A virtual farm: fence, faults, animals</span><span data-l="ro">O fermă virtuală: gard, defecte, animale</span><span data-l="pl">Wirtualne gospodarstwo: ogrodzenie, usterki, zwierzęta</span></span><span class="ve">Gazebo world · sim/gen_world.py</span></span></li>
+          <li data-for="drone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="5" r="2.6"/><circle cx="19" cy="5" r="2.6"/><circle cx="5" cy="19" r="2.6"/><circle cx="19" cy="19" r="2.6"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg><span><span class="vp"><span data-l="en">The drone, flown by the real autopilot software</span><span data-l="ro">Drona, pilotată de software-ul real de autopilot</span><span data-l="pl">Dron sterowany prawdziwym oprogramowaniem autopilota</span></span><span class="ve">Holybro X500 · PX4 v1.18 SITL</span></span></li>
+          <li data-for="ugv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="7" rx="2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/><path d="M10 9V6h4v3M12 6V4"/></svg><span><span class="vp"><span data-l="en">The ground robot, with a laser scanner and wheels</span><span data-l="ro">Robotul terestru, cu scaner laser și roți</span><span data-l="pl">Robot naziemny ze skanerem laserowym i kołami</span></span><span class="ve">UGV · 16-beam LiDAR · IMU · odometry · GNSS</span></span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12M12 4l4 4-4 4M20 16H8M12 12l-4 4 4 4"/></svg><span><span class="vp"><span data-l="en">Three small programs put the data on the pipes</span><span data-l="ro">Trei programe mici pun datele pe conducte</span><span data-l="pl">Trzy małe programy wysyłają dane rurami</span></span><span class="ve">cam_stream.py · uxrce_relay.py · ugv_relay.py</span></span></li>
+        </ul>
+      </article>
+
+      <!-- the internet: Tailscale and the pipes -->
+      <div class="tk-net">
+        <p class="tk-cap"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><span class="vp"><span data-l="en">The internet, through Tailscale: a private, encrypted network</span><span data-l="ro">Internetul, prin Tailscale: o rețea privată, criptată</span><span data-l="pl">Internet przez Tailscale: prywatna, szyfrowana sieć</span></span><span class="ve">Tailscale (WireGuard) · round trip 42 ms (3 ms on the home LAN)</span></span></p>
+
+        <div class="pp" data-k="a" data-for="drone">
+          <div class="pp-h"><span class="pp-n">1</span><p><strong><span class="vp"><span data-l="en">Pictures + position</span><span data-l="ro">Imagini + poziție</span><span data-l="pl">Obraz + pozycja</span></span><span class="ve">TCP :5601 · JPEG frames + JSON telemetry</span></strong><small><span class="vp"><span data-l="en">Like a video call. One way: to the brain.</span><span data-l="ro">Ca un apel video. Într-un singur sens: spre creier.</span><span data-l="pl">Jak rozmowa wideo. W jedną stronę: do mózgu.</span></span><span class="ve">cam_stream.py · about 9 KB a frame, 12.5 frames a second</span></small></p></div>
+          <div class="pp-track" aria-hidden="true"><i class="fw pic" style="--dl:0s;--x:12%"></i><i class="fw pic" style="--dl:.8s;--x:45%"></i><i class="fw pic" style="--dl:1.6s;--x:78%"></i><b class="ah r"></b></div>
+        </div>
+
+        <div class="pp" data-k="b" data-for="drone">
+          <div class="pp-h"><span class="pp-n">2</span><p><strong><span class="vp"><span data-l="en">The autopilot's short messages</span><span data-l="ro">Mesajele scurte ale autopilotului</span><span data-l="pl">Krótkie wiadomości autopilota</span></span><span class="ve">UDP :8888 · PX4 uXRCE-DDS, relayed unchanged</span></strong><small><span class="vp"><span data-l="en">Like text messages. Status to the brain, flight commands back.</span><span data-l="ro">Ca SMS-urile. Starea spre creier, comenzile de zbor înapoi.</span><span data-l="pl">Jak SMS-y. Stan do mózgu, polecenia lotu z powrotem.</span></span><span class="ve">uxrce_relay.py · time sync off (42 ms &gt; PX4's 10 ms limit)</span></small></p></div>
+          <div class="pp-track" aria-hidden="true"><i class="fw" style="--dl:0s;--x:20%;--t:1.6s"></i><i class="fw" style="--dl:.55s;--x:50%;--t:1.6s"></i><i class="fw" style="--dl:1.1s;--x:80%;--t:1.6s"></i><i class="bw" style="--dl:.3s;--x:65%;--t:2.2s"></i><b class="ah l"></b><b class="ah r"></b></div>
+        </div>
+
+        <div class="pp" data-k="c" data-for="ugv">
+          <div class="pp-h"><span class="pp-n">3</span><p><strong><span class="vp"><span data-l="en">Ground robot: sensors and wheel commands</span><span data-l="ro">Robotul terestru: senzori și comenzi pentru roți</span><span data-l="pl">Robot naziemny: czujniki i polecenia dla kół</span></span><span class="ve">TCP :5611 · LiDAR, camera, IMU, odometry, GNSS → · cmd_vel ←</span></strong><small><span class="vp"><span data-l="en">Sensors to the brain, steering back. Half a second without a command: it stops.</span><span data-l="ro">Senzorii spre creier, direcția înapoi. O jumătate de secundă fără comandă: se oprește.</span><span data-l="pl">Czujniki do mózgu, sterowanie z powrotem. Pół sekundy bez polecenia: robot staje.</span></span><span class="ve">ugv_relay.py · stops if no cmd_vel for 0.5 s</span></small></p></div>
+          <div class="pp-track" aria-hidden="true"><i class="fw" style="--dl:0s;--x:15%;--t:2s"></i><i class="fw" style="--dl:.7s;--x:42%;--t:2s"></i><i class="fw" style="--dl:1.4s;--x:70%;--t:2s"></i><i class="bw" style="--dl:.5s;--x:85%;--t:2.4s"></i><b class="ah l"></b><b class="ah r"></b></div>
+        </div>
+      </div>
+
+      <!-- the Jetson: the brain's office -->
+      <article class="tk-box tk-jet">
+        <p class="tier"><span data-l="en">The brain · Jetson Orin Nano</span><span data-l="ro">Creierul · Jetson Orin Nano</span><span data-l="pl">Mózg · Jetson Orin Nano</span></p>
+        <h3><span class="vp"><span data-l="en">One office of small programs</span><span data-l="ro">Un birou de programe mici</span><span data-l="pl">Jedno biuro małych programów</span></span><span class="ve">ROS 2 Humble · Docker</span></h3>
+        <div class="tk-office">
+          <p class="tk-wall"><span class="vp"><span data-l="en">The office chatter stays inside</span><span data-l="ro">Discuțiile din birou rămân înăuntru</span><span data-l="pl">Rozmowy w biurze zostają w środku</span></span><span class="ve">DDS (Fast DDS) never leaves the Jetson</span></p>
+          <ul class="tk-nodes">
+            <li data-for="drone" style="--dl:0s"><span class="vp"><span data-l="en">Picture receiver</span><span data-l="ro">Primește imaginile</span><span data-l="pl">Odbiór obrazu</span></span><span class="ve">sim_camera</span></li>
+            <li data-for="drone" style="--dl:.4s"><span class="vp"><span data-l="en">Detector (AI)</span><span data-l="ro">Detectorul (AI)</span><span data-l="pl">Detektor (AI)</span></span><span class="ve">fence_detector · YOLO11n TensorRT</span></li>
+            <li data-for="drone" style="--dl:.8s"><span class="vp"><span data-l="en">5-of-8 check</span><span data-l="ro">Verificarea 5 din 8</span><span data-l="pl">Kontrola 5 z 8</span></span><span class="ve">alert_confirm</span></li>
+            <li data-for="drone" style="--dl:1.2s"><span class="vp"><span data-l="en">Fly-back pilot</span><span data-l="ro">Pilotul pentru verificare</span><span data-l="pl">Pilot do sprawdzania</span></span><span class="ve">fence_refly</span></li>
+            <li data-for="drone" style="--dl:1.6s"><span class="vp"><span data-l="en">Autopilot translator</span><span data-l="ro">Traducătorul autopilotului</span><span data-l="pl">Tłumacz autopilota</span></span><span class="ve">micro-ROS agent · px4_pose</span></li>
+            <li data-for="ugv" style="--dl:.2s"><span class="vp"><span data-l="en">Robot bridge</span><span data-l="ro">Puntea spre robot</span><span data-l="pl">Most do robota</span></span><span class="ve">ugv_bridge</span></li>
+            <li data-for="ugv" style="--dl:.6s"><span class="vp"><span data-l="en">Map maker</span><span data-l="ro">Cartograful</span><span data-l="pl">Twórca mapy</span></span><span class="ve">slam_toolbox</span></li>
+            <li data-for="ugv" style="--dl:1s"><span class="vp"><span data-l="en">Patrol driver</span><span data-l="ro">Șoferul de patrulă</span><span data-l="pl">Kierowca patrolu</span></span><span class="ve">ugv_patrol</span></li>
+            <li style="--dl:1.4s"><span class="vp"><span data-l="en">Chat</span><span data-l="ro">Chatul</span><span data-l="pl">Czat</span></span><span class="ve">robot_chat</span></li>
+            <li style="--dl:1.8s"><span class="vp"><span data-l="en">Dashboard link</span><span data-l="ro">Legătura cu dashboardul</span><span data-l="pl">Łącze do panelu</span></span><span class="ve">foxglove_bridge</span></li>
+            <li style="--dl:2.2s"><span class="vp"><span data-l="en">Phone alerts</span><span data-l="ro">Alertele pe telefon</span><span data-l="pl">Alerty na telefon</span></span><span class="ve">phone_alerts</span></li>
+          </ul>
+        </div>
+        <p class="tk-foot"><span class="vp"><span data-l="en">One mission at a time: the same brain switches body.</span><span data-l="ro">O misiune pe rând: același creier își schimbă corpul.</span><span data-l="pl">Jedna misja naraz: ten sam mózg zmienia ciało.</span></span><span class="ve">One launch at a time: querra.launch.py (drone) · ugv.launch.py (ground robot)</span></p>
+      </article>
+
+      <!-- the second tunnel, down to you -->
+      <div class="tk-ssh">
+        <div class="ssh-track" aria-hidden="true"><i style="--dl:0s;--x:15%"></i><i style="--dl:.9s;--x:55%"></i></div>
+        <p><span class="vp"><span data-l="en">A second encrypted tunnel. You look; you don't steer.</span><span data-l="ro">Un al doilea tunel criptat. Privești, nu conduci.</span><span data-l="pl">Drugi szyfrowany tunel. Patrzysz, nie sterujesz.</span></span><span class="ve">SSH -L 8765 (Foxglove, read-only bridge) · -L 8091 (chat)</span></p>
+      </div>
+
+      <!-- you: the control tower -->
+      <article class="tk-box tk-you">
+        <p class="tier"><span data-l="en">You · anywhere</span><span data-l="ro">Tu · oriunde</span><span data-l="pl">Ty · gdziekolwiek</span></p>
+        <h3><span class="vp"><span data-l="en">The control tower: a browser or a phone</span><span data-l="ro">Turnul de control: un browser sau un telefon</span><span data-l="pl">Wieża kontrolna: przeglądarka albo telefon</span></span><span class="ve">Foxglove · chat page · ntfy / Telegram</span></h3>
+        <ul class="tk-list">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span><span class="vp"><span data-l="en">Live camera with boxes, the map, the numbers</span><span data-l="ro">Camera live cu chenare, harta, cifrele</span><span data-l="pl">Kamera na żywo z ramkami, mapa, liczby</span></span><span class="ve">Foxglove on ws://localhost:8765</span></span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/></svg><span><span class="vp"><span data-l="en">Ask the drone what it sees</span><span data-l="ro">Întrebi drona ce vede</span><span data-l="pl">Pytasz drona, co widzi</span></span><span class="ve">robot_chat: answers built from live topics, no language model</span></span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><span><span class="vp"><span data-l="en">A phone alert for each confirmed fault</span><span data-l="ro">O alertă pe telefon pentru fiecare defect confirmat</span><span data-l="pl">Alert na telefon dla każdej potwierdzonej usterki</span></span><span class="ve">phone_alerts → ntfy / Telegram (outbound, not through the tunnel)</span></span></li>
+        </ul>
+      </article>
+
+      <!-- legend and the real-drone note -->
+      <div class="tk-leg">
+        <ul class="keys">
+          <li><i class="k-a"></i><span data-l="en">Pictures + position</span><span data-l="ro">Imagini + poziție</span><span data-l="pl">Obraz + pozycja</span></li>
+          <li><i class="k-b"></i><span data-l="en">The autopilot's short messages</span><span data-l="ro">Mesajele scurte ale autopilotului</span><span data-l="pl">Krótkie wiadomości autopilota</span></li>
+          <li><i class="k-c"></i><span data-l="en">The ground robot</span><span data-l="ro">Robotul terestru</span><span data-l="pl">Robot naziemny</span></li>
+          <li><i class="k-bw"></i><span data-l="en">Hollow: commands going back</span><span data-l="ro">Gol: comenzi care se întorc</span><span data-l="pl">Puste: polecenia wracające</span></li>
+          <li><i class="k-dds"></i><span data-l="en">Office chatter, stays inside</span><span data-l="ro">Discuțiile din birou, rămân înăuntru</span><span data-l="pl">Rozmowy w biurze, zostają w środku</span></li>
+        </ul>
+        <p class="tk-real"><strong><span data-l="en">On a real drone</span><span data-l="ro">Pe o dronă reală</span><span data-l="pl">W prawdziwym dronie</span></strong> <span data-l="en">the brain rides on board: pipes 1 and 2 become a short cable, and the internet drops out of the picture. The brain's code stays the same: it doesn't care where the pictures come from.</span><span data-l="ro">creierul zboară la bord: conductele 1 și 2 devin un cablu scurt, iar internetul dispare din schemă. Codul creierului rămâne același: nu-l interesează de unde vin imaginile.</span><span data-l="pl">mózg leci na pokładzie: rury 1 i 2 stają się krótkim kablem, a internet znika ze schematu. Kod mózgu się nie zmienia: nie obchodzi go, skąd przychodzą obrazy.</span></p>
+      </div>
+    </div>
+
+    <!-- the same sentence, twice -->
+    <div class="say">
+      <figure class="say-c eng rv">
+        <figcaption><span data-l="en">In my engineering notes</span><span data-l="ro">În notițele mele tehnice</span><span data-l="pl">W moich notatkach technicznych</span></figcaption>
+        <blockquote>
+          <p data-l="en"><span class="hl" data-k="dds">DDS never crosses the internet</span> for the simulation: Gazebo runs on the Mac, ROS only on the Jetson. The link is <span class="hl" data-k="a">one TCP stream of JPEG frames plus JSON telemetry</span>. Only <span class="hl" data-k="b">PX4's small XRCE traffic is relayed over UDP</span>.</p>
+          <p data-l="ro"><span class="hl" data-k="dds">DDS nu traversează niciodată internetul</span> în simulare: Gazebo rulează pe Mac, ROS doar pe Jetson. Legătura este <span class="hl" data-k="a">un singur flux TCP de cadre JPEG plus telemetrie JSON</span>. Doar <span class="hl" data-k="b">traficul XRCE, mic, al PX4 este retransmis prin UDP</span>.</p>
+          <p data-l="pl">W symulacji <span class="hl" data-k="dds">DDS nigdy nie przechodzi przez internet</span>: Gazebo działa na Macu, ROS tylko na Jetsonie. Łącze to <span class="hl" data-k="a">jeden strumień TCP z klatkami JPEG i telemetrią JSON</span>. Tylko <span class="hl" data-k="b">niewielki ruch XRCE z PX4 jest przekazywany przez UDP</span>.</p>
+        </blockquote>
+      </figure>
+      <figure class="say-c rv" style="--d:.1s">
+        <figcaption><span data-l="en">In plain words</span><span data-l="ro">În cuvinte simple</span><span data-l="pl">Prostymi słowami</span></figcaption>
+        <blockquote>
+          <p data-l="en">The simulated drone lives on my laptop. Its brain lives on a small computer in another city. Inside the brain, <span class="hl" data-k="dds">the programs talk to each other constantly, like people in one office</span>. I don't send that office chatter over the internet, because it was designed for a local network: it's chatty, slow over long distances, and hard to secure. Instead there are only two narrow pipes between the cities. <span class="hl" data-k="a">The first carries the camera pictures and the drone's position, like a video call.</span> <span class="hl" data-k="b">The second carries the autopilot's short messages, like text messages.</span> I pass those on exactly as they are.</p>
+          <p data-l="ro">Drona simulată trăiește pe laptopul meu. Creierul ei trăiește pe un calculator mic, în alt oraș. În creier, <span class="hl" data-k="dds">programele vorbesc între ele încontinuu, ca oamenii dintr-un birou</span>. Nu trimit discuțiile din birou peste internet, pentru că au fost gândite pentru o rețea locală: sunt gălăgioase, lente pe distanțe mari și greu de securizat. În schimb, între cele două orașe sunt doar două conducte înguste. <span class="hl" data-k="a">Prima duce imaginile camerei și poziția dronei, ca un apel video.</span> <span class="hl" data-k="b">A doua duce mesajele scurte ale autopilotului, ca SMS-urile.</span> Pe acestea le transmit mai departe exact așa cum sunt.</p>
+          <p data-l="pl">Symulowany dron żyje na moim laptopie. Jego mózg żyje na małym komputerze w innym mieście. W mózgu <span class="hl" data-k="dds">programy cały czas rozmawiają ze sobą, jak ludzie w jednym biurze</span>. Nie wysyłam tych biurowych rozmów przez internet, bo zaprojektowano je dla sieci lokalnej: są gadatliwe, wolne na duże odległości i trudne do zabezpieczenia. Zamiast tego między miastami są tylko dwie wąskie rury. <span class="hl" data-k="a">Pierwsza niesie obraz z kamery i pozycję drona, jak rozmowa wideo.</span> <span class="hl" data-k="b">Druga niesie krótkie wiadomości autopilota, jak SMS-y.</span> Przekazuję je dalej dokładnie takie, jakie są.</p>
+        </blockquote>
+        <p class="say-note"><span data-l="en">The ground robot has its own pipe, number 3, built the same way.</span><span data-l="ro">Robotul terestru are propria conductă, numărul 3, construită la fel.</span><span data-l="pl">Robot naziemny ma własną rurę, numer 3, zbudowaną tak samo.</span></p>
+      </figure>
+    </div>
+
+    <div class="why rv">
+      <strong><span data-l="en">Why not send the office chatter over the internet?</span><span data-l="ro">De ce nu trimit discuțiile din birou peste internet?</span><span data-l="pl">Dlaczego nie wysłać biurowych rozmów przez internet?</span></strong>
+      <ul>
+        <li><b><span data-l="en">It's chatty.</span><span data-l="ro">Sunt gălăgioase.</span><span data-l="pl">Są gadatliwe.</span></b> <span data-l="en">The programs keep announcing themselves so they can find each other.</span><span data-l="ro">Programele se anunță mereu ca să se găsească între ele.</span><span data-l="pl">Programy ciągle się ogłaszają, żeby się znaleźć.</span></li>
+        <li><b><span data-l="en">It's built for short distances.</span><span data-l="ro">Sunt făcute pentru distanțe mici.</span><span data-l="pl">Są stworzone na krótkie odległości.</span></b> <span data-l="en">Over a long, slower link it struggles.</span><span data-l="ro">Pe o legătură lungă și mai lentă se descurcă greu.</span><span data-l="pl">Na długim, wolniejszym łączu radzą sobie słabo.</span></li>
+        <li><b><span data-l="en">It's hard to secure.</span><span data-l="ro">Sunt greu de securizat.</span><span data-l="pl">Trudno je zabezpieczyć.</span></b> <span data-l="en">It opens many doors (ports) on the network.</span><span data-l="ro">Deschid multe uși (porturi) în rețea.</span><span data-l="pl">Otwierają w sieci wiele drzwi (portów).</span></li>
+        <li><b><span data-l="en">Narrow pipes are easy to manage.</span><span data-l="ro">Conductele înguste se gestionează ușor.</span><span data-l="pl">Wąskimi rurami łatwo zarządzać.</span></b> <span data-l="en">Each one is easy to watch, measure and lock.</span><span data-l="ro">Fiecare se urmărește, se măsoară și se încuie ușor.</span><span data-l="pl">Każdą łatwo obserwować, mierzyć i zamknąć.</span></li>
+      </ul>
     </div>
   </div>
 </section>

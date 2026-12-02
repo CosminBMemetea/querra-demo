@@ -135,5 +135,27 @@
     }, { threshold: 0.3 }).observe(pipe);
   }
 
+  /* ---- how the parts talk: mission focus, plain/engineer words, linked highlights ---- */
+  var talk = $('#talk');
+  if (talk) {
+    ['mode', 'view'].forEach(function (key) {
+      var btns = $$('button[data-' + key + ']', talk);
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          talk.dataset[key] = b.dataset[key];
+          btns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        });
+      });
+    });
+    var hot = function (k) { if (k) talk.setAttribute('data-hot', k); else talk.removeAttribute('data-hot'); };
+    $$('.hl', talk).forEach(function (h) {
+      h.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hot(h.dataset.k); });
+      h.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hot(null); });
+      h.addEventListener('pointerup', function (e) {
+        if (e.pointerType !== 'mouse') hot(talk.getAttribute('data-hot') === h.dataset.k ? null : h.dataset.k);
+      });
+    });
+  }
+
   setLang(doc.lang === 'ro' || doc.lang === 'pl' ? doc.lang : 'en');
 })();
